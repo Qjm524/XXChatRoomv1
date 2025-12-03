@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天天开心聊天室</title>
+    <link href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --deep-brown: #3C2F2F;
+            --divider-brown: #675858;
+            --card-brown: #4D3F3F;
+            --theme-brown: #C79B86;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--deep-brown);
+            color: white;
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* 左侧导航栏 */
+        .sidebar {
+            width: 64px;
+            background-color: var(--deep-brown);
+            border-right: 1px solid var(--divider-brown);
+            display: flex;
+            flex-direction: column;
+            transition: width 0.3s ease;
+        }
+
+        .sidebar.expanded {
+            width: 240px;
+        }
+
+        .sidebar-header {
+            padding: 16px;
+            border-bottom: 1px solid var(--divider-brown);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sidebar.expanded .sidebar-header {
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo i {
+            color: var(--theme-brown);
+            font-size: 20px;
+        }
+
+        .logo-text {
+            display: none;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .sidebar.expanded .logo-text {
+            display: block;
+        }
+
+        .menu-toggle {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            display: none;
+        }
+
+        .sidebar.expanded .menu-toggle {
+            display: block;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px 0;
+        }
+
+        .sidebar-nav::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .sidebar-nav::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .sidebar-nav::-webkit-scrollbar-thumb {
+            background-color: var(--divider-brown);
+            border-radius: 2px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            color: #D3C7C3;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-item:hover {
+            background-color: rgba(77, 63, 63, 0.5);
+        }
+
+        .nav-item.active {
+            background-color: rgba(77, 63, 63, 0.5);
+            color: var(--theme-brown);
+        }
+
+        .nav-item i {
+            width: 32px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .nav-text {
+            display: none;
+            flex: 1;
+            margin-left: 8px;
+            font-size: 14px;
+        }
+
+        .sidebar.expanded .nav-text {
+            display: block;
+        }
+
+        /* 主聊天区域 */
+        .chat-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            padding: 16px 24px;
+            background-color: var(--deep-brown);
+            border-bottom: 1px solid var(--divider-brown);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .chat-info h2 {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .chat-info p {
+            font-size: 12px;
+            color: #A89990;
+        }
+
+        .chat-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: #D3C7C3;
+            font-size: 18px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+
+        .action-btn:hover {
+            background-color: var(--card-brown);
+        }
+
+        /* 聊天消息区域 */
+        .chat-messages {
+            flex: 1;
+            padding: 24px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .chat-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background-color: var(--divider-brown);
+            border-radius: 3px;
+        }
+
+        .message {
+            display: flex;
+            gap: 12px;
+            max-width: 80%;
+        }
+
+        .message.own {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .message.own .message-content {
+            background-color: var(--theme-brown);
+            color: var(--deep-brown);
+            border-radius: 18px 18px 4px 18px;
+        }
+        
+        .message.mentioned {
+            animation: pulse 1s ease-in-out;
+        }
+        
+        @keyframes pulse {
+            0% {
+                background-color: rgba(33, 150, 243, 0.1);
+            }
+            50% {
+                background-color: rgba(33, 150, 243, 0.2);
+            }
+            100% {
+                background-color: transparent;
+            }
+        }
+
+        .message.other .message-content {
+            background-color: var(--card-brown);
+            border-radius: 18px 18px 18px 4px;
+        }
+
+        .message.system {
+            align-self: center;
+            max-width: 100%;
+        }
+
+        .message.system .message-content {
+            background-color: rgba(77, 63, 63, 0.5);
+            border-radius: 12px;
+            padding: 8px 16px;
+            font-size: 12px;
+            color: #A89990;
+        }
+        
+        /* 音乐卡片样式 */
+        .music-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            padding: 20px;
+            max-width: 400px;
+            margin: 15px auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            color: white;
+            font-family: 'Arial', sans-serif;
+            opacity: 0;
+            animation: fadeIn 0.5s ease-in forwards;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .music-card-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .music-cover {
+            width: 180px;
+            height: 180px;
+            border-radius: 10px;
+            object-fit: cover;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .music-card-body {
+            text-align: center;
+        }
+        
+        .music-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin: 10px 0 5px 0;
+        }
+        
+        .music-singer {
+            font-size: 16px;
+            opacity: 0.9;
+            margin: 0 0 15px 0;
+        }
+        
+        .music-player {
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            padding: 5px;
+        }
+        
+        /* 音乐加载状态 */
+        .music-loading {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+        
+        .music-loading .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 15px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* 美化音频播放器 */
+        .music-player::-webkit-media-controls-panel {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            padding: 5px;
+        }
+        
+        .music-player::-webkit-media-controls-play-button {
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            padding: 10px;
+        }
+        
+        .music-player::-webkit-media-controls-play-button:hover {
+            background-color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .music-player::-webkit-media-controls-volume-button {
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            padding: 5px;
+        }
+        
+        .music-player::-webkit-media-controls-volume-button:hover {
+            background-color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .music-player::-webkit-media-controls-current-time-display,
+        .music-player::-webkit-media-controls-time-remaining-display {
+            color: white;
+            font-weight: bold;
+        }
+        
+        .music-player::-webkit-media-controls-timeline {
+            background-color: rgba(255, 255, 255, 0.3);
+            border-radius: 2px;
+            height: 4px;
+        }
+        
+        .music-player::-webkit-media-controls-timeline::-webkit-slider-thumb {
+            background-color: white;
+            border-radius: 50%;
+            width: 12px;
+            height: 12px;
+        }
+        
+        /* 天气卡片样式 */
+        .weather-card {
+            background: linear-gradient(135deg, #87CEEB 0%, #4682B4 100%);
+            border-radius: 15px;
+            padding: 20px;
+            max-width: 400px;
+            margin: 15px auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            color: white;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        .weather-card-header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .city-name {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0;
+        }
+        
+        .date-info {
+            font-size: 16px;
+            opacity: 0.9;
+            margin: 5px 0 0 0;
+        }
+        
+        .weather-card-body {
+            text-align: center;
+        }
+        
+        .current-weather {
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .weather-icon {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 10px;
+        }
+        
+        .temperature {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 10px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .weather-type {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .weather-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+        }
+        
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .detail-label {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+        
+        .detail-value {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--theme-brown);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .message-content {
+            padding: 12px 16px;
+        }
+
+        .message-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .message.own .message-header {
+            flex-direction: row-reverse;
+        }
+
+        .message-sender {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .message-time {
+            font-size: 11px;
+            color: #8B7A6A;
+        }
+
+        .message-text {
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        
+        .message-text .mention {
+            color: #2196F3;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        
+        .message-text .mention:hover {
+            text-decoration: underline;
+        }
+
+        /* 输入区域 */
+        .chat-input-container {
+            padding: 20px;
+            background-color: var(--deep-brown);
+            border-top: 1px solid var(--divider-brown);
+        }
+
+        .input-wrapper {
+            display: flex;
+            gap: 12px;
+            align-items: flex-end;
+            background-color: var(--card-brown);
+            padding: 12px 16px;
+            border-radius: 24px;
+        }
+
+        .input-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .input-btn {
+            background: none;
+            border: none;
+            color: #D3C7C3;
+            font-size: 18px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 4px;
+            transition: color 0.3s ease;
+        }
+
+        .input-btn:hover {
+            color: var(--theme-brown);
+        }
+
+        #message-input {
+            flex: 1;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 14px;
+            padding: 8px 0;
+            resize: none;
+            max-height: 120px;
+            min-height: 20px;
+        }
+
+        #message-input:focus {
+            outline: none;
+        }
+
+        #send-btn {
+            background-color: var(--theme-brown);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 16px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        #send-btn:hover {
+            background-color: #B88A76;
+        }
+
+        #send-btn:active {
+            transform: translateY(1px);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .sidebar {
+                position: absolute;
+                left: -240px;
+                height: 100vh;
+                z-index: 100;
+            }
+
+            .sidebar.expanded {
+                left: 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .message {
+                max-width: 90%;
+            }
+
+            .chat-messages {
+                padding: 16px;
+            }
+
+            .chat-input-container {
+                padding: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .chat-header {
+                padding: 12px 16px;
+            }
+
+            .chat-info h2 {
+                font-size: 18px;
+            }
+
+            .message {
+                max-width: 95%;
+            }
+
+            .avatar {
+                width: 36px;
+                height: 36px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-comments"></i>
+                <span class="logo-text">棕韵聊天室</span>
+            </div>
+            <button class="menu-toggle" id="menu-toggle">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active">
+                <i class="fas fa-home"></i>
+                <span class="nav-text">首页</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-clock"></i>
+                <span class="nav-text">最近会话</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-star"></i>
+                <span class="nav-text">收藏联系人</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-users"></i>
+                <span class="nav-text">群组</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-bookmark"></i>
+                <span class="nav-text">通讯录</span>
+            </a>
+        </nav>
+    </div>
+
+    <div class="chat-container">
+        <div class="chat-header">
+            <div class="chat-info">
+                <h2>天天开心聊天室</h2>
+                <p>当前服务器: {{ server }}</p>
+            </div>
+            <div class="chat-actions">
+                <button class="action-btn" title="历史记录">
+                    <i class="fas fa-history"></i>
+                </button>
+                <button class="action-btn" title="设置">
+                    <i class="fas fa-cog"></i>
+                </button>
+                <a href="/logout" class="action-btn" title="退出">
+                    <i class="fas fa-sign-out-alt"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="chat-messages" id="chat-messages">
+            <!-- 系统消息 -->
+            <div class="message system">
+                <div class="message-content">
+                    <div class="message-text">欢迎来到棕韵聊天室，{{ username }}！</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-input-container">
+            <div class="input-wrapper">
+                <div class="input-actions">
+                    <button class="input-btn" title="表情" id="emoji-btn">
+                        <i class="far fa-smile"></i>
+                    </button>
+                    <button class="input-btn" title="附件">
+                        <i class="fas fa-paperclip"></i>
+                    </button>
+                    <button class="input-btn" title="AI助手" id="ai-assistant-btn">
+                        <i class="fas fa-robot"></i>
+                    </button>
+                    <button class="input-btn" title="音乐一下" id="music-btn">
+                        <i class="fas fa-music"></i>
+                    </button>
+                    <button class="input-btn" title="电影" id="movie-btn">
+                        <i class="fas fa-film"></i>
+                    </button>
+                    <button class="input-btn" title="天气" id="weather-btn">
+                        <i class="fas fa-cloud-sun"></i>
+                    </button>
+                    <button class="input-btn" title="新闻" id="news-btn">
+                        <i class="fas fa-newspaper"></i>
+                    </button>
+                </div>
+                <textarea id="message-input" placeholder="输入消息..." rows="1"></textarea>
+                <button id="send-btn">发送</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.6.0/socket.io.min.js"></script>
+    <script>
+        // 初始化WebSocket连接
+        const socket = io();
+        
+        // 获取DOM元素
+        const messageInput = document.getElementById('message-input');
+        const sendBtn = document.getElementById('send-btn');
+        const chatMessages = document.getElementById('chat-messages');
+        const emojiBtn = document.getElementById('emoji-btn');
+        const aiAssistantBtn = document.getElementById('ai-assistant-btn');
+        const musicBtn = document.getElementById('music-btn');
+        const movieBtn = document.getElementById('movie-btn');
+        const weatherBtn = document.getElementById('weather-btn');
+        const newsBtn = document.getElementById('news-btn');
+        const sidebar = document.getElementById('sidebar');
+        const menuToggle = document.getElementById('menu-toggle');
+        
+        const username = '{{ username }}';
+        
+        // 切换侧边栏
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('expanded');
+        });
+        
+        // AI助手按钮点击事件
+        aiAssistantBtn.addEventListener('click', () => {
+            messageInput.value += '@成小理 ';
+            messageInput.focus();
+        });
+        
+        // 音乐一下按钮点击事件
+        musicBtn.addEventListener('click', () => {
+            messageInput.value += '@音乐一下 ';
+            messageInput.focus();
+        });
+        
+        // 电影按钮点击事件
+        movieBtn.addEventListener('click', () => {
+            messageInput.value += '@电影 ';
+            messageInput.focus();
+        });
+        
+        // 天气按钮点击事件
+        weatherBtn.addEventListener('click', () => {
+            messageInput.value += '@天气 ';
+            messageInput.focus();
+        });
+        
+        // 新闻按钮点击事件
+        newsBtn.addEventListener('click', () => {
+            messageInput.value += '@新闻 ';
+            messageInput.focus();
+        });
+        
+        // 自动调整输入框高度
+        messageInput.addEventListener('input', () => {
+            messageInput.style.height = 'auto';
+            messageInput.style.height = Math.min(messageInput.scrollHeight, 120) + 'px';
+        });
+        
+        // 发送消息
+        function sendMessage() {
+            const message = messageInput.value.trim();
+            if (message) {
+                socket.emit('send_message', { message: message });
+                messageInput.value = '';
+                messageInput.style.height = 'auto';
+            }
+        }
+        
+        // 点击发送按钮
+        sendBtn.addEventListener('click', sendMessage);
+        
+        // 按Enter键发送消息，Shift+Enter换行
+        messageInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+        
+        // 创建emoji面板
+        const emojiPanel = document.createElement('div');
+        emojiPanel.className = 'emoji-panel';
+        emojiPanel.style.cssText = `
+            position: absolute;
+            bottom: 60px;
+            right: 20px;
+            background-color: var(--card-brown);
+            border: 1px solid var(--divider-brown);
+            border-radius: 8px;
+            padding: 12px;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            z-index: 100;
+            display: none;
+        `;
+        
+        // 常用emoji列表
+        const emojis = ['😀', '😃', '😄', '😁', '😆', '😅', '😂', '🤣', '😊', '😇', '🙂', '🙃', '😉', '😌', '😍', '🥰', '😘', '😗', '😙', '😚', '😋', '😛', '😝', '😜', '🤪', '🤨', '🧐', '🤓', '😎', '🤩', '🥳', '😏', '😒', '😞', '😔', '😟', '😕', '🙁', '☹️', '😣', '😖', '😫', '😩', '🥺', '😢', '😭', '😤', '😠', '😡', '🤬', '🤯', '😳', '🥵', '🥶', '😱', '😨', '😰', '😥', '😓', '🤗', '🤔', '🤭', '🤫', '🤥', '😶', '😐', '😑', '😬', '🙄', '😯', '😦', '😧', '😮', '😲', '🥱', '😴', '🤤', '😪', '😵', '🤐', '🥴', '🤢', '🤮', '🤧', '😷', '🤒', '🤕', '🤑', '🤠', '😈', '👿', '👹', '👺', '🤡', '💩', '👻', '💀', '☠️', '👽', '👾', '🤖', '🎃', '😺', '😸', '😹', '😻', '😼', '😽', '🙀', '😿', '😾'];
+        
+        // 添加emoji到面板
+        emojis.forEach(emoji => {
+            const emojiBtn = document.createElement('button');
+            emojiBtn.textContent = emoji;
+            emojiBtn.style.cssText = `
+                background: none;
+                border: none;
+                font-size: 20px;
+                cursor: pointer;
+                padding: 4px;
+                border-radius: 4px;
+                transition: background-color 0.2s ease;
+            `;
+            emojiBtn.addEventListener('click', () => {
+                messageInput.value += emoji;
+                messageInput.focus();
+                emojiPanel.style.display = 'none';
+            });
+            emojiBtn.addEventListener('mouseenter', () => {
+                emojiBtn.style.backgroundColor = 'rgba(255, 255, 255, 0.1)';
+            });
+            emojiBtn.addEventListener('mouseleave', () => {
+                emojiBtn.style.backgroundColor = 'transparent';
+            });
+            emojiPanel.appendChild(emojiBtn);
+        });
+        
+        // 将emoji面板添加到输入区域
+        messageInput.parentElement.appendChild(emojiPanel);
+        
+        // 表情按钮点击事件
+        emojiBtn.addEventListener('click', () => {
+            emojiPanel.style.display = emojiPanel.style.display === 'none' ? 'grid' : 'none';
+        });
+        
+        // 点击页面其他地方关闭emoji面板
+        document.addEventListener('click', (e) => {
+            if (!emojiPanel.contains(e.target) && e.target !== emojiBtn) {
+                emojiPanel.style.display = 'none';
+            }
+        });
+        
+        // 显示消息
+        function displayMessage(data, isOwn = false) {
+            const messageDiv = document.createElement('div');
+            let messageClass = `message ${isOwn ? 'own' : data.is_system ? 'system' : 'other'}`;
+            
+            // 如果消息提到了当前用户且不是自己发送的，添加高亮类
+            if (data.mentioned_users && data.mentioned_users.includes(username) && !isOwn && !data.is_system) {
+                messageClass += ' mentioned';
+            }
+            
+            messageDiv.className = messageClass;
+            
+            const now = new Date();
+            const time = now.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+            
+            let messageHTML = '';
+            
+            if (data.is_system) {
+                messageHTML = `
+                    <div class="message-content">
+                        <div class="message-text">${data.message}</div>
+                    </div>
+                `;
+            } else {
+                messageHTML = `
+                    <div class="avatar">${data.username.charAt(0)}</div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="message-sender">${data.username}</span>
+                            <span class="message-time">${time}</span>
+                        </div>
+                        <div class="message-text">${data.message}</div>
+                    </div>
+                `;
+            }
+            
+            messageDiv.innerHTML = messageHTML;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            
+            // 如果提到了当前用户，显示通知（可选）
+            if (data.mentioned_users && data.mentioned_users.includes(username) && !isOwn && !data.is_system) {
+                // 可以添加浏览器通知或其他提示效果
+                console.log(`您被 ${data.username} 提到了！`);
+            }
+        }
+        
+        // 监听消息
+        socket.on('receive_message', (data) => {
+            const isOwn = data.username === username;
+            displayMessage(data, isOwn);
+        });
+        
+        // 监听用户加入
+        socket.on('user_joined', (data) => {
+            const systemMessage = {
+                message: data.message,
+                is_system: true
+            };
+            displayMessage(systemMessage);
+        });
+        
+        // 监听用户离开
+        socket.on('user_left', (data) => {
+            const systemMessage = {
+                message: data.message,
+                is_system: true
+            };
+            displayMessage(systemMessage);
+        });
+
+        // 监听AI响应片段
+        socket.on('ai_response_chunk', (data) => {
+            // 查找当前正在输入的AI消息元素
+            let aiMessageDiv = document.querySelector('.ai-typing-message');
+            
+            if (!aiMessageDiv) {
+                // 创建新的AI消息元素
+                aiMessageDiv = document.createElement('div');
+                aiMessageDiv.className = 'message ai-typing-message other';
+                
+                const now = new Date();
+                const time = now.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+                
+                const messageHTML = `
+                    <div class="avatar">成</div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="message-sender">成小理</span>
+                            <span class="message-time">${time}</span>
+                        </div>
+                        <div class="message-text ai-text"></div>
+                    </div>
+                `;
+                
+                aiMessageDiv.innerHTML = messageHTML;
+                chatMessages.appendChild(aiMessageDiv);
+            }
+            
+            // 更新AI消息内容
+            const aiTextElement = aiMessageDiv.querySelector('.ai-text');
+            aiTextElement.innerHTML += data.content;
+            
+            // 滚动到底部
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        });
+
+        // 监听AI输入状态
+        socket.on('ai_typing', (data) => {
+            // 移除所有现有的输入状态元素
+            document.querySelectorAll('.typing-indicator').forEach(el => el.remove());
+            
+            if (data.is_typing) {
+                // 创建新的输入状态元素
+                const typingDiv = document.createElement('div');
+                typingDiv.className = 'message other typing-indicator';
+                
+                const typingHTML = `
+                    <div class="avatar">成</div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="message-sender">成小理</span>
+                        </div>
+                        <div class="message-text">
+                            <div class="typing-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                typingDiv.innerHTML = typingHTML;
+                chatMessages.appendChild(typingDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            } else {
+                // 当AI停止输入时，将当前AI消息的类名从'ai-typing-message'改为'ai-response-message'
+                // 这样下次AI响应就会创建新的消息元素
+                const currentAIMessage = document.querySelector('.ai-typing-message');
+                if (currentAIMessage) {
+                    currentAIMessage.className = 'message ai-response-message other';
+                }
+            }
+        });
+
+        // 添加AI输入状态的CSS样式
+        const style = document.createElement('style');
+        style.textContent = `
+            .typing-dots {
+                display: flex;
+                align-items: center;
+                gap: 4px;
+            }
+            
+            .typing-dots span {
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background-color: #999;
+                animation: typing 1.4s infinite ease-in-out both;
+            }
+            
+            .typing-dots span:nth-child(1) {
+                animation-delay: -0.32s;
+            }
+            
+            .typing-dots span:nth-child(2) {
+                animation-delay: -0.16s;
+            }
+            
+            @keyframes typing {
+                0%, 80%, 100% {
+                    transform: scale(0);
+                    opacity: 0.5;
+                }
+                40% {
+                    transform: scale(1);
+                    opacity: 1;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

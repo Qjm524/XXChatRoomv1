@@ -1,0 +1,675 @@
+<html lang="zh-CN">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   棕韵呼吸风局域网聊天室
+  </title>
+  <script src="https://res.gemcoder.com/js/reload.js">
+  </script>
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <link href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <script>
+   tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        'deep-brown': '#3C2F2F',
+        'divider-brown': '#675858',
+        'card-brown': '#4D3F3F',
+        'theme-brown': '#C79B86'
+      },
+      spacing: {
+        '5.5': '1.375rem',
+        '7.5': '1.875rem'
+      }
+    }
+  }
+};
+  </script>
+  <style type="text/tailwindcss">
+   @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .scrollbar-thin {
+                scrollbar-width: thin;
+            }
+            .scrollbar-thumb-brown {
+                scrollbar-color: #675858 transparent;
+            }
+            .scrollbar-thumb-brown::-webkit-scrollbar-thumb {
+                background-color: #675858;
+                border-radius: 4px;
+            }
+            .scrollbar-thumb-brown::-webkit-scrollbar-track {
+                background-color: transparent;
+            }
+            .chat-bubble-left {
+                border-radius: 18px 18px 18px 4px;
+            }
+            .chat-bubble-right {
+                border-radius: 18px 18px 4px 18px;
+            }
+        }
+  </style>
+ </head>
+ <body class="bg-deep-brown text-white h-screen flex overflow-hidden">
+  <!-- [MODULE] a1b_左侧导航栏 -->
+  <aside class="w-16 md:w-64 bg-deep-brown border-r border-divider-brown flex flex-col transition-all duration-300 ease-in-out">
+   <!-- [MODULE] c3d_导航栏头部 -->
+   <div class="p-4 border-b border-divider-brown flex items-center justify-center md:justify-between">
+    <div class="flex items-center">
+     <i class="fas fa-comments text-theme-brown text-xl">
+     </i>
+     <span class="ml-2 text-lg hidden md:block">
+      棕韵聊天室
+     </span>
+    </div>
+    <button class="p-2 rounded-full hover:bg-card-brown transition-colors duration-200">
+     <i class="fas fa-plus text-gray-300">
+     </i>
+    </button>
+   </div>
+   <!-- [/MODULE] c3d_导航栏头部 -- 包含聊天室标题和添加按钮 -->
+   <!-- [MODULE] d4e_导航菜单 -->
+   <nav class="flex-1 overflow-y-auto scrollbar-thin scrollbar-thumb-brown">
+    <ul class="py-2">
+     <li>
+      <a class="flex items-center p-3 text-theme-brown bg-card-brown/50" href="javascript:void(0);">
+       <i class="fas fa-home w-8 text-center">
+       </i>
+       <span class="hidden md:block">
+        首页
+       </span>
+      </a>
+     </li>
+     <li>
+      <a class="flex items-center p-3 text-gray-300 hover:bg-card-brown/50 transition-colors duration-200" href="javascript:void(0);">
+       <i class="fas fa-clock w-8 text-center">
+       </i>
+       <span class="hidden md:block">
+        最近会话
+       </span>
+      </a>
+     </li>
+     <li>
+      <a class="flex items-center p-3 text-gray-300 hover:bg-card-brown/50 transition-colors duration-200" href="javascript:void(0);">
+       <i class="fas fa-star w-8 text-center">
+       </i>
+       <span class="hidden md:block">
+        收藏联系人
+       </span>
+      </a>
+     </li>
+     <li>
+      <a class="flex items-center p-3 text-gray-300 hover:bg-card-brown/50 transition-colors duration-200" href="javascript:void(0);">
+       <i class="fas fa-users w-8 text-center">
+       </i>
+       <span class="hidden md:block">
+        群组
+       </span>
+      </a>
+     </li>
+     <li>
+      <a class="flex items-center p-3 text-gray-300 hover:bg-card-brown/50 transition-colors duration-200" href="javascript:void(0);">
+       <i class="fas fa-bookmark w-8 text-center">
+       </i>
+       <span class="hidden md:block">
+        通讯录
+       </span>
+      </a>
+     </li>
+    </ul>
+    <div class="px-4 pt-4 pb-2 hidden md:block">
+     <h3 class="text-xs uppercase text-gray-400 font-semibold mb-2">
+      联系人
+     </h3>
+    </div>
+    <ul class="py-2">
+     <li>
+      <a class="flex items-center p-3 text-gray-300 hover:bg-card-brown/50 transition-colors duration-200" href="javascript:void(0);">
+       <img alt="用户头像" class="w-8 h-8 rounded-full object-cover" src="./api/searchImage?query=user avatar with brown background, minimal style, simple portrait&amp;width=40&amp;height=40"/>
+       <div class="hidden md:block ml-3 flex-1">
+        <div class="flex justify-between">
+         <span class="font-medium">
+          张三
+         </span>
+         <span class="text-xs text-gray-400">
+          10:23
+         </span>
+        </div>
+        <p class="text-xs text-gray-400 truncate">
+         好的，我马上到
+        </p>
+       </div>
+      </a>
+     </li>
+     <li>
+      <a class="flex items-center p-3 text-gray-300 hover:bg-card-brown/50 transition-colors duration-200" href="javascript:void(0);">
+       <img alt="用户头像" class="w-8 h-8 rounded-full object-cover" src="./api/searchImage?query=user avatar with brown background, minimal style, simple portrait&amp;width=40&amp;height=40"/>
+       <div class="hidden md:block ml-3 flex-1">
+        <div class="flex justify-between">
+         <span class="font-medium">
+          李四
+         </span>
+         <span class="text-xs text-gray-400">
+          昨天
+         </span>
+        </div>
+        <p class="text-xs text-gray-400 truncate">
+         这个方案我觉得可以
+        </p>
+       </div>
+      </a>
+     </li>
+     <li>
+      <a class="flex items-center p-3 text-gray-300 hover:bg-card-brown/50 transition-colors duration-200" href="javascript:void(0);">
+       <img alt="用户头像" class="w-8 h-8 rounded-full object-cover" src="./api/searchImage?query=user avatar with brown background, minimal style, simple portrait&amp;width=40&amp;height=40"/>
+       <div class="hidden md:block ml-3 flex-1">
+        <div class="flex justify-between">
+         <span class="font-medium">
+          王五
+         </span>
+         <span class="text-xs text-gray-400">
+          周三
+         </span>
+        </div>
+        <p class="text-xs text-gray-400 truncate">
+         周末有空一起去爬山吗？
+        </p>
+       </div>
+      </a>
+     </li>
+     <li>
+      <a class="flex items-center p-3 text-gray-300 hover:bg-card-brown/50 transition-colors duration-200" href="javascript:void(0);">
+       <img alt="用户头像" class="w-8 h-8 rounded-full object-cover" src="./api/searchImage?query=user avatar with brown background, minimal style, simple portrait&amp;width=40&amp;height=40"/>
+       <div class="hidden md:block ml-3 flex-1">
+        <div class="flex justify-between">
+         <span class="font-medium">
+          赵六
+         </span>
+         <span class="text-xs text-gray-400">
+          周三
+         </span>
+        </div>
+        <p class="text-xs text-gray-400 truncate">
+         文件已经发送，请查收
+        </p>
+       </div>
+      </a>
+     </li>
+     <li>
+      <a class="flex items-center p-3 text-gray-300 hover:bg-card-brown/50 transition-colors duration-200" href="javascript:void(0);">
+       <img alt="用户头像" class="w-8 h-8 rounded-full object-cover" src="./api/searchImage?query=user avatar with brown background, minimal style, simple portrait&amp;width=40&amp;height=40"/>
+       <div class="hidden md:block ml-3 flex-1">
+        <div class="flex justify-between">
+         <span class="font-medium">
+          钱七
+         </span>
+         <span class="text-xs text-gray-400">
+          上周
+         </span>
+        </div>
+        <p class="text-xs text-gray-400 truncate">
+         下次会议时间定在周五下午
+        </p>
+       </div>
+      </a>
+     </li>
+     <li>
+      <a class="flex items-center p-3 text-gray-300 hover:bg-card-brown/50 transition-colors duration-200" href="javascript:void(0);">
+       <img alt="用户头像" class="w-8 h-8 rounded-full object-cover" src="./api/searchImage?query=user avatar with brown background, minimal style, simple portrait&amp;width=40&amp;height=40"/>
+       <div class="hidden md:block ml-3 flex-1">
+        <div class="flex justify-between">
+         <span class="font-medium">
+          孙八
+         </span>
+         <span class="text-xs text-gray-400">
+          上周
+         </span>
+        </div>
+        <p class="text-xs text-gray-400 truncate">
+         谢谢你的帮助
+        </p>
+       </div>
+      </a>
+     </li>
+     <li>
+      <a id="logout-link" class="flex items-center p-3 text-gray-300 hover:bg-card-brown/50 transition-colors duration-200" href="javascript:void(0);">
+       <i class="fas fa-sign-out-alt w-8 text-center">
+       </i>
+       <span class="hidden md:block">
+        退出聊天室
+       </span>
+      </a>
+     </li>
+    </ul>
+   </nav>
+   <!-- [/MODULE] d4e_导航菜单 -- 包含导航选项和联系人列表 -->
+   <!-- [MODULE] e5f_用户信息 -->
+   <div class="p-3 border-t border-divider-brown">
+    <div class="flex items-center">
+     <img alt="当前用户头像" class="w-10 h-10 rounded-full object-cover" src="./api/searchImage?query=user avatar with brown background, minimal style, simple portrait&amp;width=40&amp;height=40"/>
+     <div class="hidden md:block ml-3 flex-1">
+      <h4 class="font-medium text-sm">
+       我自己
+      </h4>
+      <p class="text-xs text-gray-400">
+       在线
+      </p>
+     </div>
+     <button class="ml-auto p-2 rounded-full hover:bg-card-brown transition-colors duration-200">
+      <i class="fas fa-cog text-gray-300">
+      </i>
+     </button>
+    </div>
+   </div>
+   <!-- [/MODULE] e5f_用户信息 -- 包含当前用户头像、名称和状态 -->
+  </aside>
+  <!-- [/MODULE] a1b_左侧导航栏 -- 包含导航头部、菜单和用户信息 -->
+  <!-- [MODULE] b2c_主聊天区域 -->
+  <main class="flex-1 flex flex-col bg-deep-brown overflow-hidden">
+   <!-- [MODULE] f6g_聊天头部 -->
+   <header class="h-16 border-b border-divider-brown flex items-center justify-between px-4 bg-card-brown/80 backdrop-blur-sm">
+    <div class="flex items-center">
+     <button class="md:hidden p-2 rounded-full hover:bg-card-brown transition-colors duration-200 mr-2">
+      <i class="fas fa-bars text-gray-300">
+      </i>
+     </button>
+     <img alt="聊天对象头像" class="w-10 h-10 rounded-full object-cover" src="./api/searchImage?query=user avatar with brown background, minimal style, simple portrait&amp;width=40&amp;height=40"/>
+     <div class="ml-3 hidden sm:block">
+      <h3 class="font-medium">
+       张三
+      </h3>
+      <p class="text-xs text-gray-400">
+       在线，正在输入...
+      </p>
+     </div>
+    </div>
+    <div class="flex items-center space-x-1">
+     <button class="p-2 rounded-full hover:bg-card-brown transition-colors duration-200">
+      <i class="fas fa-search text-gray-300">
+      </i>
+     </button>
+     <button class="p-2 rounded-full hover:bg-card-brown transition-colors duration-200">
+      <i class="fas fa-phone text-gray-300">
+      </i>
+     </button>
+     <button class="p-2 rounded-full hover:bg-card-brown transition-colors duration-200">
+      <i class="fas fa-video text-gray-300">
+      </i>
+     </button>
+     <button class="p-2 rounded-full hover:bg-card-brown transition-colors duration-200">
+      <i class="fas fa-ellipsis-v text-gray-300">
+      </i>
+     </button>
+    </div>
+   </header>
+   <!-- [/MODULE] f6g_聊天头部 -- 包含聊天对象信息和操作按钮 -->
+   <!-- [MODULE] g7h_聊天消息区域 -->
+   <div class="flex-1 overflow-y-auto p-4 space-y-6 scrollbar-thin scrollbar-thumb-brown" id="chat-messages">
+    <!-- [MODULE] h8i_时间分隔线 -->
+    <div class="flex justify-center">
+     <span class="text-xs bg-card-brown text-gray-400 px-3 py-1 rounded-full">
+      今天 10:20
+     </span>
+    </div>
+    <!-- [/MODULE] h8i_时间分隔线 -- 显示聊天时间分隔 -->
+    <!-- [MODULE] i9j_对方消息 -->
+    <div class="flex items-start">
+     <img alt="对方头像" class="w-8 h-8 rounded-full object-cover mr-3 mt-1" src="./api/searchImage?query=user avatar with brown background, minimal style, simple portrait&amp;width=40&amp;height=40"/>
+     <div class="max-w-[70%]">
+      <div class="bg-card-brown p-3 chat-bubble-left">
+       <p class="text-sm">
+        嗨，你好！最近怎么样？
+       </p>
+      </div>
+      <span class="text-xs text-gray-400 mt-1 inline-block">
+       10:20
+      </span>
+     </div>
+    </div>
+    <!-- [/MODULE] i9j_对方消息 -- 显示对方发送的消息 -->
+    <!-- [MODULE] j0k_自己消息 -->
+    <div class="flex items-start justify-end">
+     <div class="max-w-[70%] text-right">
+      <div class="bg-theme-brown p-3 chat-bubble-right">
+       <p class="text-sm">
+        挺好的，你呢？最近在忙什么项目？
+       </p>
+      </div>
+      <span class="text-xs text-gray-400 mt-1 inline-block">
+       10:22
+      </span>
+     </div>
+     <img alt="自己头像" class="w-8 h-8 rounded-full object-cover ml-3 mt-1" src="./api/searchImage?query=user avatar with brown background, minimal style, simple portrait&amp;width=40&amp;height=40"/>
+    </div>
+    <!-- [/MODULE] j0k_自己消息 -- 显示自己发送的消息 -->
+    <!-- [MODULE] k1l_对方消息 -->
+    <div class="flex items-start">
+     <img alt="对方头像" class="w-8 h-8 rounded-full object-cover mr-3 mt-1" src="./api/searchImage?query=user avatar with brown background, minimal style, simple portrait&amp;width=40&amp;height=40"/>
+     <div class="max-w-[70%]">
+      <div class="bg-card-brown p-3 chat-bubble-left">
+       <p class="text-sm">
+        我正在做一个新的网站项目，用了Tailwind CSS和原生JavaScript。
+       </p>
+      </div>
+      <span class="text-xs text-gray-400 mt-1 inline-block">
+       10:23
+      </span>
+     </div>
+    </div>
+    <!-- [/MODULE] k1l_对方消息 -- 显示对方发送的消息 -->
+    <!-- [MODULE] l2m_对方消息 -->
+    <div class="flex items-start">
+     <img alt="对方头像" class="w-8 h-8 rounded-full object-cover mr-3 mt-1" src="./api/searchImage?query=user avatar with brown background, minimal style, simple portrait&amp;width=40&amp;height=40"/>
+     <div class="max-w-[70%]">
+      <div class="bg-card-brown p-3 chat-bubble-left">
+       <p class="text-sm">
+        你之前推荐的那个UI设计资源真的很棒，帮了我不少忙。
+       </p>
+      </div>
+      <span class="text-xs text-gray-400 mt-1 inline-block">
+       10:24
+      </span>
+     </div>
+    </div>
+    <!-- [/MODULE] l2m_对方消息 -- 显示对方发送的消息 -->
+    <!-- [MODULE] m3n_自己消息 -->
+    <div class="flex items-start justify-end">
+     <div class="max-w-[70%] text-right">
+      <div class="bg-theme-brown p-3 chat-bubble-right">
+       <p class="text-sm">
+        不客气，能帮到你就好！
+       </p>
+      </div>
+      <span class="text-xs text-gray-400 mt-1 inline-block">
+       10:25
+      </span>
+     </div>
+     <img alt="自己头像" class="w-8 h-8 rounded-full object-cover ml-3 mt-1" src="./api/searchImage?query=user avatar with brown background, minimal style, simple portrait&amp;width=40&amp;height=40"/>
+    </div>
+    <!-- [/MODULE] m3n_自己消息 -- 显示自己发送的消息 -->
+    <!-- [MODULE] n4o_自己消息 -->
+    <div class="flex items-start justify-end">
+     <div class="max-w-[70%] text-right">
+      <div class="bg-theme-brown p-3 chat-bubble-right">
+       <p class="text-sm">
+        对了，你知道局域网聊天室怎么实现吗？我想做一个本地网络的聊天工具。
+       </p>
+      </div>
+      <span class="text-xs text-gray-400 mt-1 inline-block">
+       10:26
+      </span>
+     </div>
+     <img alt="自己头像" class="w-8 h-8 rounded-full object-cover ml-3 mt-1" src="./api/searchImage?query=user avatar with brown background, minimal style, simple portrait&amp;width=40&amp;height=40"/>
+    </div>
+    <!-- [/MODULE] n4o_自己消息 -- 显示自己发送的消息 -->
+    <!-- [MODULE] o5p_对方消息 -->
+    <div class="flex items-start">
+     <img alt="对方头像" class="w-8 h-8 rounded-full object-cover mr-3 mt-1" src="./api/searchImage?query=user avatar with brown background, minimal style, simple portrait&amp;width=40&amp;height=40"/>
+     <div class="max-w-[70%]">
+      <div class="bg-card-brown p-3 chat-bubble-left">
+       <p class="text-sm">
+        可以用Node.js的net模块或者Socket.io来实现，需要处理TCP连接和消息广播。
+       </p>
+      </div>
+      <span class="text-xs text-gray-400 mt-1 inline-block">
+       10:28
+      </span>
+     </div>
+    </div>
+    <!-- [/MODULE] o5p_对方消息 -- 显示对方发送的消息 -->
+    <!-- [MODULE] p6q_对方消息 -->
+    <div class="flex items-start">
+     <img alt="对方头像" class="w-8 h-8 rounded-full object-cover mr-3 mt-1" src="./api/searchImage?query=user avatar with brown background, minimal style, simple portrait&amp;width=40&amp;height=40"/>
+     <div class="max-w-[70%]">
+      <div class="bg-card-brown p-3 chat-bubble-left">
+       <p class="text-sm">
+        如果你需要的话，我可以分享一些代码示例给你参考。
+       </p>
+      </div>
+      <span class="text-xs text-gray-400 mt-1 inline-block">
+       10:29
+      </span>
+     </div>
+    </div>
+    <!-- [/MODULE] p6q_对方消息 -- 显示对方发送的消息 -->
+    <!-- [MODULE] q7r_自己消息 -->
+    <div class="flex items-start justify-end">
+     <div class="max-w-[70%] text-right">
+      <div class="bg-theme-brown p-3 chat-bubble-right">
+       <p class="text-sm">
+        那太好了，非常感谢！
+       </p>
+      </div>
+      <span class="text-xs text-gray-400 mt-1 inline-block">
+       10:30
+      </span>
+     </div>
+     <img alt="自己头像" class="w-8 h-8 rounded-full object-cover ml-3 mt-1" src="./api/searchImage?query=user avatar with brown background, minimal style, simple portrait&amp;width=40&amp;height=40"/>
+    </div>
+    <!-- [/MODULE] q7r_自己消息 -- 显示自己发送的消息 -->
+    <!-- [MODULE] r8s_对方消息 -->
+    <div class="flex items-start">
+     <img alt="对方头像" class="w-8 h-8 rounded-full object-cover mr-3 mt-1" src="./api/searchImage?query=user avatar with brown background, minimal style, simple portrait&amp;width=40&amp;height=40"/>
+     <div class="max-w-[70%]">
+      <div class="bg-card-brown p-3 chat-bubble-left">
+       <p class="text-sm">
+        不客气，我们可以找个时间一起讨论一下具体的实现细节。
+       </p>
+      </div>
+      <span class="text-xs text-gray-400 mt-1 inline-block">
+       10:32
+      </span>
+     </div>
+    </div>
+    <!-- [/MODULE] r8s_对方消息 -- 显示对方发送的消息 -->
+    <!-- [MODULE] s9t_对方消息 -->
+    <div class="flex items-start">
+     <img alt="对方头像" class="w-8 h-8 rounded-full object-cover mr-3 mt-1" src="./api/searchImage?query=user avatar with brown background, minimal style, simple portrait&amp;width=40&amp;height=40"/>
+     <div class="max-w-[70%]">
+      <div class="bg-card-brown p-3 chat-bubble-left">
+       <p class="text-sm">
+        对了，你有看最新的那个前端技术大会吗？有很多关于WebRTC的新内容。
+       </p>
+      </div>
+      <span class="text-xs text-gray-400 mt-1 inline-block">
+       10:33
+      </span>
+     </div>
+    </div>
+    <!-- [/MODULE] s9t_对方消息 -- 显示对方发送的消息 -->
+    <!-- [MODULE] t0u_自己消息 -->
+    <div class="flex items-start justify-end">
+     <div class="max-w-[70%] text-right">
+      <div class="bg-theme-brown p-3 chat-bubble-right">
+       <p class="text-sm">
+        还没来得及看，最近太忙了。有什么特别值得关注的内容吗？
+       </p>
+      </div>
+      <span class="text-xs text-gray-400 mt-1 inline-block">
+       10:35
+      </span>
+     </div>
+     <img alt="自己头像" class="w-8 h-8 rounded-full object-cover ml-3 mt-1" src="./api/searchImage?query=user avatar with brown background, minimal style, simple portrait&amp;width=40&amp;height=40"/>
+    </div>
+    <!-- [/MODULE] t0u_自己消息 -- 显示自己发送的消息 -->
+   </div>
+   <!-- [/MODULE] g7h_聊天消息区域 -- 显示聊天消息内容 -->
+   <!-- [MODULE] u1v_聊天输入区域 -->
+   <footer class="border-t border-divider-brown p-3 bg-card-brown/80 backdrop-blur-sm">
+    <div class="flex items-center mb-2">
+     <button class="p-2 text-gray-300 hover:text-white hover:bg-card-brown rounded-full transition-colors duration-200">
+      <i class="fas fa-smile">
+      </i>
+     </button>
+     <button class="p-2 text-gray-300 hover:text-white hover:bg-card-brown rounded-full transition-colors duration-200">
+      <i class="fas fa-paperclip">
+      </i>
+     </button>
+     <button class="p-2 text-gray-300 hover:text-white hover:bg-card-brown rounded-full transition-colors duration-200">
+      <i class="fas fa-image">
+      </i>
+     </button>
+     <button class="p-2 text-gray-300 hover:text-white hover:bg-card-brown rounded-full transition-colors duration-200">
+      <i class="fas fa-microphone">
+      </i>
+     </button>
+     <div class="flex-1">
+     </div>
+     <button class="p-2 text-gray-300 hover:text-white hover:bg-card-brown rounded-full transition-colors duration-200">
+      <i class="fas fa-ellipsis-h">
+      </i>
+     </button>
+    </div>
+    <div class="flex items-end">
+     <textarea class="flex-1 bg-deep-brown border border-divider-brown rounded-lg p-3 text-sm focus:outline-none focus:border-theme-brown resize-none transition-all duration-200" id="message-input" placeholder="输入消息..." rows="1">
+        </textarea>
+     <button class="ml-3 bg-theme-brown hover:bg-theme-brown/90 text-white rounded-full p-3 transition-colors duration-200" id="send-button">
+      <i class="fas fa-paper-plane">
+      </i>
+     </button>
+    </div>
+   </footer>
+   <!-- [/MODULE] u1v_聊天输入区域 -- 包含输入框和发送按钮 -->
+  </main>
+  <!-- [/MODULE] b2c_主聊天区域 -- 包含聊天头部、消息区域和输入区域 -->
+  <!-- [JSMOD] chat-functionality_聊天功能 -->
+  <script id="chat-functionality">
+   // 页面加载时初始化
+document.addEventListener('DOMContentLoaded', function () {
+  // 获取DOM元素
+  var messageInput = document.getElementById('message-input');
+  var sendButton = document.getElementById('send-button');
+  var chatMessages = document.getElementById('chat-messages');
+  var navToggle = document.querySelector('header button.md\\:hidden');
+  var sidebar = document.querySelector('aside');
+
+  // 自动调整文本框高度
+  messageInput.addEventListener('input', function () {
+    this.style.height = 'auto';
+    var newHeight = Math.min(this.scrollHeight, 120); // 限制最大高度
+    this.style.height = newHeight + 'px';
+  });
+
+  // 发送消息
+  function sendMessage() {
+    var message = messageInput.value.trim();
+    if (!message) return;
+
+    // 创建新消息元素
+    var now = new Date();
+    var timeString = "".concat(now.getHours(), ":").concat(now.getMinutes().toString().padStart(2, '0'));
+    var messageElement = document.createElement('div');
+    messageElement.className = 'flex items-start justify-end';
+    messageElement.innerHTML = "<div class=\"max-w-[70%] text-right\">\n                        <div class=\"bg-theme-brown p-3 chat-bubble-right\">\n                            <p class=\"text-sm\">".concat(escapeHtml(message), "</p>\n                        </div>\n                        <span class=\"text-xs text-gray-400 mt-1 inline-block\">").concat(timeString, "</span>\n                    </div>\n                    <img src=\"https://design.gemcoder.com/staticResource/echoAiSystemImages/9f22081c194a40d3e6819459a64f76f2.png\" alt=\"\u81EA\u5DF1\u5934\u50CF\" class=\"w-8 h-8 rounded-full object-cover ml-3 mt-1\">");
+
+    // 添加到聊天区域并滚动到底部
+    chatMessages.appendChild(messageElement);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    // 清空输入框并重置高度
+    messageInput.value = '';
+    messageInput.style.height = 'auto';
+
+    // 模拟回复
+    setTimeout(function () {
+      simulateReply();
+    }, 1000 + Math.random() * 2000);
+  }
+
+  // 模拟回复
+  function simulateReply() {
+    var replies = ["好的，我明白了。", "这个想法不错！", "我需要再考虑一下。", "我们可以安排一个会议详细讨论。", "你有具体的时间表吗？", "这个问题我会跟进的。", "谢谢你的信息！", "我稍后给你发送相关资料。"];
+    var randomReply = replies[Math.floor(Math.random() * replies.length)];
+    var now = new Date();
+    var timeString = "".concat(now.getHours(), ":").concat(now.getMinutes().toString().padStart(2, '0'));
+    var replyElement = document.createElement('div');
+    replyElement.className = 'flex items-start';
+    replyElement.innerHTML = "<img src=\"https://design.gemcoder.com/staticResource/echoAiSystemImages/9f22081c194a40d3e6819459a64f76f2.png\" alt=\"\u5BF9\u65B9\u5934\u50CF\" class=\"w-8 h-8 rounded-full object-cover mr-3 mt-1\">\n                    <div class=\"max-w-[70%]\">\n                        <div class=\"bg-card-brown p-3 chat-bubble-left\">\n                            <p class=\"text-sm\">".concat(randomReply, "</p>\n                        </div>\n                        <span class=\"text-xs text-gray-400 mt-1 inline-block\">").concat(timeString, "</span>\n                    </div>");
+    chatMessages.appendChild(replyElement);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  // 转义HTML防止XSS
+  function escapeHtml(text) {
+    var div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+
+  // 事件监听
+  sendButton.addEventListener('click', sendMessage);
+  messageInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  });
+
+  // 移动端侧边栏切换
+  if (navToggle && sidebar) {
+    navToggle.addEventListener('click', function () {
+      sidebar.classList.toggle('-translate-x-full');
+    });
+  }
+
+  // 初始滚动到底部
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+});
+  </script>
+  <!-- [/JSMOD] chat-functionality_聊天功能 -- 实现消息发送、接收、输入框自适应高度等功能 -->
+  <!-- [MODULE] 7g2_登录页面 -->
+  <div id="login-page" class="fixed inset-0 bg-deep-brown flex items-center justify-center z-50">
+    <div class="w-full max-w-md bg-card-brown rounded-xl shadow-xl overflow-hidden transform transition-all duration-500">
+      <div class="bg-theme-brown p-6 text-center">
+        <h2 class="text-2xl font-bold text-white">棕韵呼吸风聊天室</h2>
+        <p class="text-deep-brown mt-1">登录您的账户</p>
+      </div>
+      <div class="p-6">
+        <div class="mb-4">
+          <label class="block text-gray-300 mb-2" for="username">昵称</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+              <i class="fas fa-user text-gray-400"></i>
+            </span>
+            <input id="username" type="text" class="w-full pl-10 pr-4 py-3 bg-deep-brown border border-divider-brown rounded-lg focus:outline-none focus:ring-2 focus:ring-theme-brown text-white" placeholder="请输入您的昵称">
+          </div>
+        </div>
+        <div class="mb-4">
+          <label class="block text-gray-300 mb-2" for="password">密码</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+              <i class="fas fa-lock text-gray-400"></i>
+            </span>
+            <input id="password" type="password" class="w-full pl-10 pr-4 py-3 bg-deep-brown border border-divider-brown rounded-lg focus:outline-none focus:ring-2 focus:ring-theme-brown text-white" placeholder="请输入密码">
+          </div>
+        </div>
+        <div class="mb-6">
+          <label class="block text-gray-300 mb-2" for="server">选择服务器</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+              <i class="fas fa-server text-gray-400"></i>
+            </span>
+            <select id="server" class="w-full pl-10 pr-4 py-3 bg-deep-brown border border-divider-brown rounded-lg focus:outline-none focus:ring-2 focus:ring-theme-brown text-white appearance-none">
+              <option value="local">本地局域网</option>
+              <option value="server1">服务器一</option>
+              <option value="server2">服务器二</option>
+              <option value="server3">服务器三</option>
+            </select>
+            <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+              <i class="fas fa-chevron-down text-gray-400"></i>
+            </div>
+          </div>
+        </div>
+        <button id="login-btn" class="w-full bg-theme-brown hover:bg-opacity-90 text-white font-bold py-3 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center">
+          <span>登录</span>
+          <i class="fas fa-sign-in ml-2"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- [/MODULE] 7g2_登录页面 -- 包含登录表单，有昵称输入框、密码输入框、服务器选择下拉框和登录按钮 -->
