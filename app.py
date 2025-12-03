@@ -297,29 +297,12 @@ def handle_message(data):
             }, broadcast=True)
             
             try:
-                # 构建音乐加载状态HTML
-                loading_html = f'''<div class="music-card">
-                    <div class="music-loading">
-                        <div class="spinner"></div>
-                        <p>正在加载音乐...</p>
-                    </div>
-                </div>'''
-                
-                # 发送加载状态
-                emit('receive_message', {
-                    'username': '系统',
-                    'message': loading_html,
-                    'is_system': True,
-                    'is_music_card': True,
-                    'is_loading': True
-                }, broadcast=True)
-                
                 # 调用音乐API获取随机音乐
                 music_api_url = 'https://v2.xxapi.cn/api/randomkuwo'
                 headers = {
                     'User-Agent': 'xiaoxiaoapi/1.0.0'
                 }
-                response = requests.get(music_api_url, headers=headers, timeout=10)
+                response = requests.get(music_api_url, headers=headers)
                 response.raise_for_status()
                 
                 # 解析JSON响应
@@ -340,7 +323,7 @@ def handle_message(data):
                         <div class="music-card-body">
                             <h3 class="music-title">{song_name}</h3>
                             <p class="music-singer">{singer}</p>
-                            <audio controls class="music-player" preload="metadata">
+                            <audio controls class="music-player">
                                 <source src="{song_url}" type="audio/mpeg">
                                 您的浏览器不支持音频播放功能
                             </audio>
@@ -360,18 +343,11 @@ def handle_message(data):
                         'message': '@音乐一下功能暂时不可用，请稍后再试。',
                         'is_system': True
                     }, broadcast=True)
-            except requests.exceptions.RequestException as e:
+            except Exception as e:
                 print(f"音乐API调用错误: {e}")
                 emit('receive_message', {
                     'username': '系统',
-                    'message': '@音乐一下功能调用失败：网络请求超时或API不可用。',
-                    'is_system': True
-                }, broadcast=True)
-            except Exception as e:
-                print(f"音乐处理错误: {e}")
-                emit('receive_message', {
-                    'username': '系统',
-                    'message': '@音乐一下功能调用失败：处理音乐信息时出错。',
+                    'message': '@音乐一下功能调用失败，请稍后再试。',
                     'is_system': True
                 }, broadcast=True)
             
